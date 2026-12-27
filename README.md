@@ -6,6 +6,7 @@ Claude skills for personal knowledge management, so the notes you take today are
 
 | Skill | What it does |
 |---|---|
+| [inbox-processing](skills/inbox-processing/SKILL.md) | Proposes where each note in your inbox belongs, and moves it once you approve |
 | [progressive-summarization](skills/progressive-summarization/SKILL.md) | Turns a source or note into a layered, glanceable note |
 
 ## Install
@@ -13,16 +14,32 @@ Claude skills for personal knowledge management, so the notes you take today are
 **Claude Code**
 
 ```bash
-git clone https://github.com/<your-username>/second-brain-skills.git
+git clone https://github.com/ehayik/second-brain-skills.git
 mkdir -p ~/.claude/skills
-cp -r second-brain-skills/skills/progressive-summarization ~/.claude/skills/
+cp -r second-brain-skills/skills/* ~/.claude/skills/
 ```
+
+To install only one skill, copy its folder instead of `skills/*`.
 
 **Claude app**
 
-Compress the `skills/progressive-summarization` folder into a zip file and upload it in the skills settings. Availability depends on your plan and organization settings.
+Compress the folder of the skill you want, such as `skills/progressive-summarization`, into a zip file and upload it in the skills settings. Repeat for each skill. Availability depends on your plan and organization settings.
+
+`inbox-processing` needs access to your notes folder, so use it in Claude Code or another agent that can read your files.
 
 ## Usage
+
+**inbox-processing**
+
+Open your agent in your notes folder, then ask, for example:
+
+- "Process my inbox."
+- "Where does this note belong?"
+- "Propose destinations for my unfiled notes, but don't move anything."
+
+It works best with folders based on PARA (Projects, Areas, Resources, Archives), whatever you call them. Back up your notes before you let any agent move them.
+
+**progressive-summarization**
 
 Share a source or a note, then ask, for example:
 
@@ -32,7 +49,13 @@ Share a source or a note, then ask, for example:
 
 ## Credits
 
-Progressive Summarization was created by Tiago Forte:
+PARA and Progressive Summarization were created by Tiago Forte.
+
+PARA:
+
+- [The PARA Method](https://fortelabs.com/blog/para/)
+
+Progressive Summarization:
 
 - [Part I: A Practical Technique for Designing Discoverable Notes](https://fortelabs.com/blog/progressive-summarization-a-practical-technique-for-designing-discoverable-notes/)
 - [Part II: Examples and Metaphors](https://fortelabs.com/blog/progressive-summarization-ii-examples-and-metaphors/)
